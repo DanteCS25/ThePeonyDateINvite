@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8eee9">
+<title>A Little Something For You ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@500;600&display=swap');
+:root{--cream:#f8f2eb;--paper:#fffdfa;--rose:#c97888;--deep:#633d4b;--sage:#80917b;--ink:#40333a;--muted:#81747a;--line:#e9d9d0;--gold:#b59a72}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 9% 9%,#f3dedc 0,transparent 33%),radial-gradient(ellipse at 92% 84%,#e5eade 0,transparent 30%),linear-gradient(135deg,#faf5ee,#f6efe8);background-attachment:fixed;color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,.tile:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.screen{display:none;min-height:100svh;padding:clamp(64px,9vh,88px) clamp(18px,5vw,40px) 38px;align-items:center;justify-content:center;position:relative;isolation:isolate}
+.screen:before{content:"";position:absolute;inset:17px;border:1px solid #b99b7838;border-radius:28px;pointer-events:none;z-index:-1}
+.screen.active{display:flex;animation:screenIn .65s cubic-bezier(.2,.7,.2,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.shell{width:min(100%,850px);margin:auto;text-align:center}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:11px;width:fit-content;margin:0 auto;font-size:.67rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font-weight:700}
+.eyebrow:before,.eyebrow:after{content:"";width:22px;height:1px;background:currentColor;opacity:.55}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(2.55rem,7vw,5rem);line-height:1.03;letter-spacing:-.035em;margin:19px 0}
+h1 em{color:var(--rose);font-weight:500}
+h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;letter-spacing:-.025em;margin:12px 0 18px}
+.lead{color:var(--muted);font-size:clamp(.94rem,2vw,1.04rem);line-height:1.8;max-width:560px;margin:0 auto}
+.pill{border:1px solid var(--line);background:#fffdfa;border-radius:99px;padding:10px 16px;color:var(--deep);font-size:.82rem}
+.primary{min-height:50px;border:1px solid #754d59;border-radius:99px;padding:14px 26px;background:linear-gradient(135deg,#754b59,#5f3948);color:white;box-shadow:0 12px 26px #633d4b25;transition:transform .2s,box-shadow .2s,background .2s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px #633d4b35;background:linear-gradient(135deg,#805262,#633d4b)}
+.secondary{min-height:46px;border:1px solid #d9c6bd;background:#fffdf9;color:var(--deep);border-radius:99px;padding:12px 22px;box-shadow:0 5px 15px #633d4b0d;transition:background .2s,border-color .2s,transform .2s}
+.secondary:hover{background:#fff7f2;border-color:#c9959b;transform:translateY(-1px)}
+.tiny-note{font-size:.78rem;color:#8e7c7c;margin-top:18px}
+.decor{position:absolute;opacity:.38;pointer-events:none;font-size:25px;color:var(--deep);filter:drop-shadow(0 4px 5px #633d4b18)}
+.d1{top:9%;left:9%}.d2{right:9%;top:20%;color:var(--rose)}.d3{bottom:12%;left:14%;color:var(--gold)}.d4{bottom:9%;right:12%;color:var(--sage)}
+/* puzzle */
+.puzzle-wrap{margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8px;width:min(74vw,320px);aspect-ratio:736/1102;position:relative}
+.tile{border:2px solid #fffdfa;border-radius:13px;box-shadow:0 7px 17px #49353c24;position:relative;overflow:hidden;touch-action:none;user-select:none;background-image:url("assets/peony-puzzle.jpg");background-size:300% 300%;background-position:var(--x) var(--y);cursor:grab;transition:transform .18s,box-shadow .18s;z-index:1}
+.tile:active{cursor:grabbing;transform:scale(1.035);z-index:5;box-shadow:0 14px 30px #49353c3b}
+.tile.selected{outline:3px solid var(--gold);outline-offset:2px;z-index:5}
+.tile.placed{cursor:default;box-shadow:0 2px 8px #49353c12;border-color:#fff}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffffff24,transparent 55%);pointer-events:none}
+.puzzle-board{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8px;width:min(74vw,320px);aspect-ratio:736/1102;margin:auto;position:absolute;inset:0;pointer-events:none}
+.slot{border:1px dashed #c9aaa58c;border-radius:13px;background:#fffaf54a}
+.puzzle-stage{position:relative;width:min(74vw,320px);aspect-ratio:736/1102;margin:30px auto 22px;filter:drop-shadow(0 17px 25px #633d4b18)}
+.progress{height:6px;background:#e8ddd7;border-radius:10px;width:min(74vw,320px);margin:17px auto 0;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c97888,#c3a47b,#80917b);transition:width .3s cubic-bezier(.2,.7,.2,1)}
+.puzzle-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:17px}
+.hint{font-size:.82rem;color:var(--muted);margin-top:14px}
+/* flower */
+.flower-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#fffdfaef,#fff7f1e8);border:1px solid #eadbd3;border-radius:32px 32px 32px 9px;padding:clamp(36px,6vw,62px) clamp(23px,6vw,58px);box-shadow:0 24px 70px #53394312,inset 0 0 0 7px #fff9f345;max-width:660px;margin:auto}
+.flower-card:before,.flower-card:after{position:absolute;pointer-events:none;color:var(--rose);opacity:.14}
+.flower-card:before{content:"✿";top:18px;right:24px;font-size:34px}
+.flower-card:after{content:"✧";bottom:14px;left:22px;font-size:28px;color:var(--gold)}
+.script{font-family:'Caveat',cursive;color:var(--rose);font-size:clamp(2.25rem,6vw,3.15rem);line-height:1.15;margin:18px 0 12px}
+/* poem */
+.letter{max-width:650px;margin:24px auto 0;padding:clamp(27px,6vw,52px);background:linear-gradient(145deg,#fffdfaee,#fff8f2ed);border:1px solid #eadbd3;border-radius:8px 28px 8px 28px;box-shadow:0 22px 65px #53394312;position:relative}
+.letter:before{content:"";position:absolute;inset:9px;border:1px solid #eadbd39c;border-radius:4px 22px 4px 22px;pointer-events:none}
+.poem{font-family:'Playfair Display',serif;font-size:clamp(1.02rem,2.5vw,1.35rem);line-height:1.85;position:relative;white-space:pre-line}
+.poem-line{display:block;opacity:0;transform:translateY(8px);animation:lineIn .7s ease forwards}
+@keyframes lineIn{to{opacity:1;transform:none}}
+.signature{font-family:'Caveat',cursive;font-size:1.8rem;color:var(--rose);margin-top:22px}
+/* question */
+.question-card{max-width:680px;margin:0 auto;background:linear-gradient(145deg,#fffdfaef,#fff8f2ed);border:1px solid #eadbd3;border-radius:30px 30px 30px 8px;padding:clamp(32px,6vw,62px) clamp(22px,5vw,42px);box-shadow:0 22px 65px #53394312}
+.heart{font-size:2.5rem;display:block;margin-bottom:8px;animation:heartbeat 1.7s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.13)}16%{transform:scale(1)}}
+.choice-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:30px;min-height:75px}
+#yesBtn{font-size:1rem;transition:transform .25s, padding .25s;transform-origin:center}
+#noBtn{transition:all .2s}
+.response{min-height:28px;color:var(--rose);font-family:'Caveat',cursive;font-size:1.5rem;margin-top:17px}
+.decline{display:none;margin:12px auto 0;font-size:.76rem;color:#a18a89;text-decoration:underline;background:none;border:0}
+/* itinerary */
+.date-header{position:relative;overflow:hidden;background:linear-gradient(125deg,#593644,#805462 62%,#9a6e73);color:white;border-radius:28px 28px 8px 28px;padding:clamp(27px,5vw,42px) 22px;margin-bottom:20px;box-shadow:0 17px 38px #53394328}
+.date-header:after{content:"✿";position:absolute;right:16px;top:-42px;font-size:170px;line-height:1;color:#fff;opacity:.07;pointer-events:none}
+.date-header .eyebrow{color:#f8dce0}
+.date-header h2{position:relative;margin:11px 0;color:white}
+.date-header p{margin:0;color:#f9e9e9}
+.timeline{display:grid;gap:13px;text-align:left}
+.event{display:grid;grid-template-columns:78px 1fr;gap:15px;align-items:stretch;background:#fffdfaeb;border:1px solid #eadbd3;border-radius:8px 21px 21px 21px;padding:18px;box-shadow:0 8px 25px #53394309;transition:transform .2s,box-shadow .2s}
+.event:hover{transform:translateY(-2px);box-shadow:0 13px 28px #53394312}
+.event-time{font-family:'Playfair Display',serif;color:var(--rose);font-size:1.2rem;padding-top:3px}
+.event h3{margin:0 0 6px;font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:500}
+.event p{margin:0;color:var(--muted);line-height:1.65;font-size:.9rem}
+.tag{display:inline-block;margin-bottom:7px;border-radius:99px;background:#f4e8e4;color:#885c67;padding:5px 9px;font-size:.63rem;letter-spacing:.1em;font-weight:700}
+.closing{font-family:'Caveat',cursive;font-size:1.85rem;color:var(--rose);margin:24px 0 4px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:13px;border-radius:3px;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.1}}
+.music-toggle{position:fixed;right:clamp(12px,3vw,24px);top:clamp(12px,3vw,24px);z-index:30;min-height:42px;border:1px solid #e5d6cd;background:#fffdf9e8;color:var(--deep);border-radius:99px;padding:9px 14px;font-size:.76rem;box-shadow:0 6px 20px #53394310;backdrop-filter:blur(10px)}
+@media(max-width:600px){.screen{padding:76px 16px 32px}.screen:before{inset:9px;border-radius:19px}.shell{width:100%}.puzzle-wrap,.puzzle-board,.puzzle-stage,.progress{width:min(78vw,320px)}.puzzle-wrap,.puzzle-board{gap:7px}.puzzle-stage{margin-top:24px}.tile,.slot{border-radius:10px}.flower-card{padding:42px 22px 34px;border-radius:25px 25px 25px 8px}.flower-card:before{top:12px;right:15px;font-size:26px}.flower-card:after{bottom:9px;left:13px}.event{grid-template-columns:60px minmax(0,1fr);padding:14px;gap:10px}.event-time{font-size:1.05rem}.event h3{font-size:1.15rem}.event p{font-size:.88rem}.date-header{padding:28px 17px;border-radius:23px 23px 7px 23px}.date-header:after{right:0;font-size:135px}.music-toggle{min-height:40px}.choice-row{gap:11px;margin-top:24px}}
+@media(max-width:360px){.screen{padding-right:13px;padding-left:13px}.eyebrow{font-size:.59rem;letter-spacing:.16em;gap:7px}.eyebrow:before,.eyebrow:after{width:14px}h1{font-size:clamp(2.35rem,11vw,2.8rem)}.hint{font-size:.76rem}.event{grid-template-columns:53px minmax(0,1fr);gap:8px}.event p{font-size:.84rem}}
+@media(max-height:680px) and (min-width:601px){.screen{padding-top:70px;padding-bottom:24px}.puzzle-wrap,.puzzle-board,.puzzle-stage,.progress{width:min(63vw,270px)}.puzzle-stage{margin-top:19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<button class="music-toggle" id="musicToggle" aria-label="Toggle gentle background music">♫ Music: off</button>
+<div class="decor d1">✿</div><div class="decor d2">♡</div><div class="decor d3">✧</div><div class="decor d4">❀</div>
+
+<section class="screen active" id="puzzleScreen">
+ <main class="shell">
+  <div class="eyebrow">A tiny little surprise</div>
+  <h1>Something is<br><em>waiting for you.</em></h1>
+  <p class="lead">A little piece of patience, a little bit of love. Put the pieces together to see what's blooming. ♡</p>
+  <div class="puzzle-stage">
+   <div class="puzzle-wrap" id="puzzle"></div>
+   <div class="puzzle-board" id="board" aria-hidden="true"></div>
+  </div>
+  <div class="progress"><span id="progressBar"></span></div>
+  <div class="hint" id="puzzleHint">Drag a piece or click two pieces to swap them.</div>
+  <div class="puzzle-actions"><button class="secondary" id="shuffleBtn">Shuffle pieces ↻</button></div>
+ </main>
+</section>
+
+<section class="screen" id="flowerScreen">
+ <main class="shell">
+  <div class="flower-card">
+   <div class="eyebrow">I needed to keep you busy for a minute...</div>
+   <div class="script">A peony, just for you.</div>
+   <p class="lead">Thanks for building the puzzle - but hey, I have something else to tell you.</p>
+   <button class="primary" id="toPoem" style="margin-top:22px">There's something I want you to read ♡</button>
+  </div>
+ </main>
+</section>
+
+<section class="screen" id="poemScreen">
+ <main class="shell">
+  <div class="eyebrow">A few words from my heart</div>
+  <h2>For you, always.</h2>
+  <div class="letter">
+   <div class="poem" id="poem"></div>
+   <div class="signature">With all my love, ♡</div>
+  </div>
+  <button class="primary" id="whatsNext" style="margin-top:25px;opacity:0;pointer-events:none">What's next? ♡</button>
+ </main>
+</section>
+
+<section class="screen" id="questionScreen">
+ <main class="shell">
+  <div class="question-card">
+   <span class="heart">♡</span>
+   <div class="eyebrow">One very important question</div>
+   <h2>So… will you go on a date with me?</h2>
+   <p class="lead">I have a little day planned for us. Just you, me, and some lovely memories waiting to happen.</p>
+   <div class="choice-row">
+    <button class="primary" id="yesBtn">YES! ♡</button>
+    <button class="secondary" id="noBtn">No</button>
+   </div>
+   <div class="response" id="response" aria-live="polite"></div>
+   <button class="decline" id="declineBtn">I really don't want to — please respect that.</button>
+  </div>
+ </main>
+</section>
+
+<section class="screen" id="dateScreen">
+ <main class="shell">
+  <div class="date-header">
+   <div class="eyebrow">Well, this is exciting</div>
+   <h2>IT'S A DATE! ♡</h2>
+   <p>Our little Saturday adventure</p>
+   <div style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-top:13px">Saturday · 12 December 2026</div>
+  </div>
+  <div class="timeline">
+   <article class="event">
+    <div class="event-time">12:00</div>
+    <div><span class="tag">SPORTSWEAR</span><h3>Sporty beginnings</h3><p>Why be boring when we can be that sporty cliché couple? Let's get into the spirit of it.</p></div>
+   </article>
+   <article class="event">
+    <div class="event-time">13:30</div>
+    <div><span class="tag">COFFEE DATE</span><h3>Coffee @ The BeeStro</h3><p>A little coffee, lovely conversation, and time together. Exactly where I want to be.</p></div>
+   </article>
+   <article class="event">
+    <div class="event-time">16:00</div>
+    <div><span class="tag">SUNSET PLANS</span><h3>A little summer magic</h3><p><strong>Dress code:</strong> Cute short summer dress with a small heel. Wear your swimwear underneath and bring along a towel.</p><p style="margin-top:8px">Get ready for a sunset, a picnic, and getting sandy with me. ♡</p></div>
+   </article>
+  </div>
+  <div class="closing">I can't wait to spend the day with you. ❤️</div>
+  <p class="tiny-note">P.S. Your only job is to show up and be your lovely self.</p>
+ </main>
+</section>
+
+<div class="confetti" id="confetti"></div>
+<script>
+const $ = s => document.querySelector(s);
+const screens = ['puzzleScreen','flowerScreen','poemScreen','questionScreen','dateScreen'];
+function show(id){screens.forEach(s=>$('#'+s).classList.toggle('active',s===id));window.scrollTo({top:0,behavior:'smooth'});}
+let pieces=[], selected=null, pointerTile=null, pointerStart=null, dragged=false, suppressClick=false;
+const puzzle=$('#puzzle'), board=$('#board');
+function initPuzzle(){
+ puzzle.innerHTML='';board.innerHTML='';selected=null;pointerTile=null;pointerStart=null;dragged=false;suppressClick=false;
+ for(let i=0;i<9;i++){let slot=document.createElement('div');slot.className='slot';slot.dataset.slot=i;board.append(slot)}
+ pieces=Array.from({length:9},(_,i)=>i).sort(()=>Math.random()-.5).map((correct,position)=>{
+  let t=document.createElement('div');t.className='tile';t.dataset.correct=correct;t.dataset.position=position;t.style.gridColumn=String(position%3+1);t.style.gridRow=String(Math.floor(position/3)+1);
+  t.style.setProperty('--x',(correct%3)*50+'%');t.style.setProperty('--y',Math.floor(correct/3)*50+'%');
+  t.setAttribute('role','button');t.setAttribute('tabindex','0');t.setAttribute('aria-label','Puzzle piece '+(position+1));
+  t.addEventListener('pointerdown',e=>{if(t.classList.contains('placed'))return;pointerTile=t;pointerStart={x:e.clientX,y:e.clientY};dragged=false;t.setPointerCapture(e.pointerId)});
+  t.addEventListener('pointermove',e=>{if(pointerTile===t&&pointerStart&&Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)>7)dragged=true});
+  t.addEventListener('pointerup',e=>{if(pointerTile!==t)return;if(dragged){let rect=puzzle.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;if(x>=0&&y>=0&&x<=rect.width&&y<=rect.height){let col=Math.min(2,Math.floor(x/rect.width*3)),row=Math.min(2,Math.floor(y/rect.height*3));let target=pieces.find(piece=>Number(piece.dataset.position)===row*3+col);if(target&&target!==t)swapPieces(t,target)}suppressClick=true}pointerTile=null;pointerStart=null});
+  t.addEventListener('pointercancel',()=>{pointerTile=null;pointerStart=null;dragged=false});
+  t.addEventListener('click',()=>{if(suppressClick){suppressClick=false;return}selectPiece(t)});
+  t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectPiece(t)}});
+  puzzle.append(t);return t;
+ });
+ updatePuzzle();
+}
+function selectPiece(t){if(t.classList.contains('placed'))return;if(!selected){selected=t;t.classList.add('selected');$('#puzzleHint').textContent='Now choose the piece to swap with it.';return}if(selected===t){selected.classList.remove('selected');selected=null;$('#puzzleHint').textContent='Drag a piece or click two pieces to swap them.';return}swapPieces(selected,t)}
+function swapPieces(a,b){if(a.classList.contains('placed')||b.classList.contains('placed'))return;let aPos=Number(a.dataset.position),bPos=Number(b.dataset.position);a.dataset.position=bPos;b.dataset.position=aPos;setGridPosition(a,bPos);setGridPosition(b,aPos);if(selected)selected.classList.remove('selected');selected=null;updatePuzzle()}
+function setGridPosition(tile,position){tile.style.gridColumn=String(position%3+1);tile.style.gridRow=String(Math.floor(position/3)+1)}
+function updatePuzzle(){let correct=pieces.filter(t=>Number(t.dataset.correct)===Number(t.dataset.position)).length;pieces.forEach(t=>t.classList.toggle('placed',Number(t.dataset.correct)===Number(t.dataset.position)));$('#progressBar').style.width=(correct/9*100)+'%';$('#puzzleHint').textContent=correct===9?'You did it. Look what you made…':'Lovely! '+correct+' of 9 pieces in place.';if(correct===9)setTimeout(()=>show('flowerScreen'),1100)}
+$('#shuffleBtn').addEventListener('click',initPuzzle);
+initPuzzle();
+$('#toPoem').onclick=()=>{show('poemScreen');const lines=[
+"When life gets tough, let's fight our way through,",
+"Laugh at the chaos, like we always do.",
+"Walk to separate couches, then pull each other near,",
+"Because even in silence, I still want you here.",
+"We're not perfect, but we're finding our way,",
+"Figuring out our kind of love, day by day.",
+"And even when I'm quiet, a little lost or low,",
+"You're on my mind every second, more than you could know.",
+"So never forget, through whatever we do,",
+"My heart is still choosing you. ❤️"
+];const p=$('#poem');p.innerHTML='';lines.forEach((line,i)=>{let span=document.createElement('span');span.className='poem-line';span.textContent=line;span.style.animationDelay=(.45+i*.62)+'s';p.append(span)});setTimeout(()=>{$('#whatsNext').style.opacity='1';$('#whatsNext').style.pointerEvents='auto'},lines.length*620+1000)};
+$('#whatsNext').onclick=()=>show('questionScreen');
+let noCount=0,yesScale=1;
+const replies=["Aww, are you sure? I planned something sweet. 🥺","What if I promise good coffee and even better company?","Just one little Saturday adventure? Pretty please?","I really would love to spend the day with you. ❤️"];
+$('#noBtn').onclick=()=>{
+ noCount++;$('#response').textContent=replies[Math.min(noCount-1,replies.length-1)];
+ yesScale=Math.min(1+noCount*.22,2.25);$('#yesBtn').style.transform=`scale(${yesScale})`;
+ $('#yesBtn').style.padding=`${15+noCount*2}px ${25+noCount*5}px`;
+ if(noCount>=2)$('#declineBtn').style.display='block';
+};
+$('#declineBtn').onclick=()=>{$('#response').textContent="Of course. Thank you for being honest. ❤️";$('#yesBtn').disabled=true;$('#noBtn').disabled=true;$('#declineBtn').textContent="You can close this page whenever you're ready.";};
+$('#yesBtn').onclick=()=>{show('dateScreen');celebrate()};
+function celebrate(){const c=$('#confetti');c.innerHTML='';for(let i=0;i<75;i++){let bit=document.createElement('i');bit.style.left=Math.random()*100+'%';bit.style.background=['#d77f91','#e9b8a8','#a2b39a','#e6c8a8','#fff'][i%5];bit.style.animationDelay=Math.random()*1.1+'s';bit.style.transform=`rotate(${Math.random()*180}deg)`;c.append(bit)}setTimeout(()=>c.innerHTML='',5000)}
+// Tiny optional Web Audio melody; starts only after the visitor opts in.
+let audioCtx=null, musicOn=false, musicTimer=null, noteIndex=0;
+const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
+function playNote(){if(!musicOn||!audioCtx)return;let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[noteIndex++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.08);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.55);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.6)}
+$('#musicToggle').onclick=async()=>{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();musicOn=!musicOn;$('#musicToggle').textContent='♫ Music: '+(musicOn?'on':'off');if(musicOn){playNote();musicTimer=setInterval(playNote,650)}else clearInterval(musicTimer)};
+</script>
+</body>
+</html>
